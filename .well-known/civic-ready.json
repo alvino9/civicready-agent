@@ -1,0 +1,1 @@
+{"brand":"CivicReady Agent","manifest":"../agent-manifest.json","networks":[{"front_man":"civic_ready_assistant","name":"civic_ready","url":"../civic_ready"}],"protocol":"open-agentic-web-discovery/v1"}

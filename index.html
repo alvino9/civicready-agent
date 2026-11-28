@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CivicReady Agent</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Open agentic website</p>
+    <h1>CivicReady Agent</h1>
+    <p>Find listed public services, build a household go-bag checklist, and create a local readiness plan for floods, heat, and power outages.</p>
+    <p id="status" class="status">Loading site data…</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="household-heading">
+      <h2 id="household-heading">Household</h2>
+      <form id="household-form" class="panel">
+        <label>People <input name="householdSize" type="number" min="1" max="20" value="3" required></label>
+        <label>Neighborhood <input name="neighborhood" value="Riverside" required></label>
+        <label>Needs <input name="needs" value="water,shelter" aria-describedby="needs-help"></label>
+        <p id="needs-help">Comma-separated, for example water,shelter,charging.</p>
+        <button type="submit">Save household</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="services-heading">
+      <h2 id="services-heading">Public services</h2>
+      <form id="search-form" class="panel inline">
+        <label>Search <input name="query" placeholder="water, shelter, charging"></label>
+        <label>Category
+          <select name="category">
+            <option value="">Any</option>
+            <option value="water">Water</option>
+            <option value="shelter">Shelter</option>
+            <option value="clinic">Clinic</option>
+            <option value="charging">Charging</option>
+            <option value="food">Food</option>
+            <option value="information">Information</option>
+          </select>
+        </label>
+        <button type="submit">Search</button>
+      </form>
+      <div id="services" class="grid"></div>
+    </section>
+
+    <section aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Go-bag checklist</h2>
+      <ul id="checklist" class="checklist"></ul>
+    </section>
+
+    <section aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Readiness plan</h2>
+      <div id="plan" class="panel"></div>
+      <button id="finalize-plan" type="button">Finalize plan</button>
+    </section>
+
+    <section aria-labelledby="assistant-heading" class="assistant">
+      <h2 id="assistant-heading">Ask CivicReady</h2>
+      <p>The assistant runs in your browser. With an API key, your messages and the page data it reads go to the LLM provider you choose. Without a key, local demo mode uses the same site actions.</p>
+      <details>
+        <summary>AI model settings</summary>
+        <form id="settings-form" class="panel">
+          <label>Provider URL <input name="baseUrl" autocomplete="off"></label>
+          <label>Model <input name="model" autocomplete="off"></label>
+          <label>API key <input name="apiKey" type="password" autocomplete="off"></label>
+          <button type="submit">Save and start</button>
+          <button id="delete-settings" type="button">Delete setup</button>
+        </form>
+      </details>
+      <div id="chat-log" class="chat-log" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <label class="sr-only" for="chat-input">Message</label>
+        <input id="chat-input" placeholder="Build a go-bag checklist for three people in Riverside" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <p id="confirm-text"></p>
+      <button id="confirm-yes" type="button">Run action</button>
+      <button id="confirm-no" type="button">Keep page unchanged</button>
+    </form>
+  </dialog>
+
+  <footer>
+    <p>Demo dataset only. For emergencies call 112. This site does not dispatch help or reserve services.</p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>
